@@ -44,20 +44,24 @@
             txtCity = new TextBox();
             txtPhone = new TextBox();
             txtStreet = new TextBox();
-            button1 = new Button();
-            button2 = new Button();
-            button3 = new Button();
+            btnAdd = new Button();
+            btnUpdate = new Button();
+            btnDelete = new Button();
             dgvStudents = new DataGridView();
             Route = new ComboBox();
             AssignedBus = new ComboBox();
             AssignedModerator = new ComboBox();
+            btnClear = new Button();
+            groupBox1 = new GroupBox();
+            btnReturn = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvStudents).BeginInit();
+            groupBox1.SuspendLayout();
             SuspendLayout();
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(31, 46);
+            label1.Location = new Point(6, 27);
             label1.Name = "label1";
             label1.Size = new Size(96, 25);
             label1.TabIndex = 0;
@@ -66,7 +70,7 @@
             // 
             // txtStudentID
             // 
-            txtStudentID.Location = new Point(31, 74);
+            txtStudentID.Location = new Point(6, 55);
             txtStudentID.Name = "txtStudentID";
             txtStudentID.Size = new Size(150, 31);
             txtStudentID.TabIndex = 1;
@@ -74,7 +78,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(200, 46);
+            label2.Location = new Point(175, 27);
             label2.Name = "label2";
             label2.Size = new Size(94, 25);
             label2.TabIndex = 2;
@@ -82,14 +86,14 @@
             // 
             // txtFirstName
             // 
-            txtFirstName.Location = new Point(200, 74);
+            txtFirstName.Location = new Point(175, 55);
             txtFirstName.Name = "txtFirstName";
             txtFirstName.Size = new Size(150, 31);
             txtFirstName.TabIndex = 3;
             // 
             // txtLastName
             // 
-            txtLastName.Location = new Point(370, 74);
+            txtLastName.Location = new Point(345, 55);
             txtLastName.Name = "txtLastName";
             txtLastName.Size = new Size(150, 31);
             txtLastName.TabIndex = 4;
@@ -98,7 +102,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(370, 46);
+            label3.Location = new Point(345, 27);
             label3.Name = "label3";
             label3.Size = new Size(92, 25);
             label3.TabIndex = 5;
@@ -107,7 +111,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(31, 108);
+            label4.Location = new Point(6, 89);
             label4.Name = "label4";
             label4.Size = new Size(113, 25);
             label4.TabIndex = 6;
@@ -115,14 +119,14 @@
             // 
             // dtpDOB
             // 
-            dtpDOB.Location = new Point(31, 136);
+            dtpDOB.Location = new Point(6, 117);
             dtpDOB.Name = "dtpDOB";
             dtpDOB.Size = new Size(150, 31);
             dtpDOB.TabIndex = 7;
             // 
             // txtBuilding
             // 
-            txtBuilding.Location = new Point(31, 198);
+            txtBuilding.Location = new Point(6, 179);
             txtBuilding.Name = "txtBuilding";
             txtBuilding.Size = new Size(150, 31);
             txtBuilding.TabIndex = 8;
@@ -130,7 +134,7 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(31, 170);
+            label5.Location = new Point(6, 151);
             label5.Name = "label5";
             label5.Size = new Size(76, 25);
             label5.TabIndex = 9;
@@ -139,7 +143,7 @@
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(370, 170);
+            label6.Location = new Point(345, 151);
             label6.Name = "label6";
             label6.Size = new Size(42, 25);
             label6.TabIndex = 10;
@@ -148,7 +152,7 @@
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(31, 241);
+            label7.Location = new Point(6, 222);
             label7.Name = "label7";
             label7.Size = new Size(129, 25);
             label7.TabIndex = 11;
@@ -157,7 +161,7 @@
             // label8
             // 
             label8.AutoSize = true;
-            label8.Location = new Point(200, 170);
+            label8.Location = new Point(175, 151);
             label8.Name = "label8";
             label8.Size = new Size(57, 25);
             label8.TabIndex = 12;
@@ -165,7 +169,7 @@
             // 
             // txtCity
             // 
-            txtCity.Location = new Point(370, 198);
+            txtCity.Location = new Point(345, 179);
             txtCity.Name = "txtCity";
             txtCity.Size = new Size(150, 31);
             txtCity.TabIndex = 13;
@@ -173,62 +177,63 @@
             // 
             // txtPhone
             // 
-            txtPhone.Location = new Point(31, 269);
+            txtPhone.Location = new Point(6, 250);
             txtPhone.Name = "txtPhone";
             txtPhone.Size = new Size(150, 31);
             txtPhone.TabIndex = 14;
             // 
             // txtStreet
             // 
-            txtStreet.Location = new Point(200, 198);
+            txtStreet.Location = new Point(175, 179);
             txtStreet.Name = "txtStreet";
             txtStreet.Size = new Size(150, 31);
             txtStreet.TabIndex = 15;
             // 
-            // button1
+            // btnAdd
             // 
-            button1.BackColor = Color.Green;
-            button1.Location = new Point(31, 652);
-            button1.Name = "button1";
-            button1.Size = new Size(150, 34);
-            button1.TabIndex = 16;
-            button1.Text = "Add student";
-            button1.UseVisualStyleBackColor = false;
+            btnAdd.BackColor = Color.Green;
+            btnAdd.Location = new Point(12, 698);
+            btnAdd.Name = "btnAdd";
+            btnAdd.Size = new Size(150, 34);
+            btnAdd.TabIndex = 16;
+            btnAdd.Text = "Add student";
+            btnAdd.UseVisualStyleBackColor = false;
+            btnAdd.Click += btnAdd_Click;
             // 
-            // button2
+            // btnUpdate
             // 
-            button2.BackColor = Color.FromArgb(128, 128, 255);
-            button2.Location = new Point(200, 652);
-            button2.Name = "button2";
-            button2.Size = new Size(150, 34);
-            button2.TabIndex = 17;
-            button2.Text = "Update student";
-            button2.UseVisualStyleBackColor = false;
-            button2.Click += button2_Click;
+            btnUpdate.BackColor = Color.FromArgb(128, 128, 255);
+            btnUpdate.Location = new Point(168, 698);
+            btnUpdate.Name = "btnUpdate";
+            btnUpdate.Size = new Size(150, 34);
+            btnUpdate.TabIndex = 17;
+            btnUpdate.Text = "Update student";
+            btnUpdate.UseVisualStyleBackColor = false;
+            btnUpdate.Click += button2_Click;
             // 
-            // button3
+            // btnDelete
             // 
-            button3.BackColor = Color.Red;
-            button3.Location = new Point(1002, 652);
-            button3.Name = "button3";
-            button3.Size = new Size(148, 34);
-            button3.TabIndex = 18;
-            button3.Text = "Delete student";
-            button3.UseVisualStyleBackColor = false;
+            btnDelete.BackColor = Color.Red;
+            btnDelete.Location = new Point(1018, 698);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(148, 34);
+            btnDelete.TabIndex = 18;
+            btnDelete.Text = "Delete student";
+            btnDelete.UseVisualStyleBackColor = false;
             // 
             // dgvStudents
             // 
             dgvStudents.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvStudents.Location = new Point(580, 46);
+            dgvStudents.Location = new Point(666, 14);
             dgvStudents.Name = "dgvStudents";
             dgvStudents.RowHeadersWidth = 62;
-            dgvStudents.Size = new Size(570, 449);
+            dgvStudents.Size = new Size(500, 400);
             dgvStudents.TabIndex = 19;
             // 
             // Route
             // 
             Route.FormattingEnabled = true;
-            Route.Location = new Point(31, 439);
+            Route.Location = new Point(12, 535);
             Route.Name = "Route";
             Route.Size = new Size(209, 33);
             Route.TabIndex = 20;
@@ -237,7 +242,7 @@
             // AssignedBus
             // 
             AssignedBus.FormattingEnabled = true;
-            AssignedBus.Location = new Point(31, 324);
+            AssignedBus.Location = new Point(12, 420);
             AssignedBus.Name = "AssignedBus";
             AssignedBus.Size = new Size(209, 33);
             AssignedBus.TabIndex = 21;
@@ -246,11 +251,55 @@
             // AssignedModerator
             // 
             AssignedModerator.FormattingEnabled = true;
-            AssignedModerator.Location = new Point(31, 383);
+            AssignedModerator.Location = new Point(12, 479);
             AssignedModerator.Name = "AssignedModerator";
             AssignedModerator.Size = new Size(209, 33);
             AssignedModerator.TabIndex = 22;
             AssignedModerator.Text = "Assigned Moderator";
+            // 
+            // btnClear
+            // 
+            btnClear.BackColor = Color.Yellow;
+            btnClear.Location = new Point(868, 698);
+            btnClear.Name = "btnClear";
+            btnClear.Size = new Size(144, 34);
+            btnClear.TabIndex = 24;
+            btnClear.Text = "Clear";
+            btnClear.UseVisualStyleBackColor = false;
+            // 
+            // groupBox1
+            // 
+            groupBox1.Controls.Add(label1);
+            groupBox1.Controls.Add(label2);
+            groupBox1.Controls.Add(txtStudentID);
+            groupBox1.Controls.Add(txtFirstName);
+            groupBox1.Controls.Add(txtLastName);
+            groupBox1.Controls.Add(label3);
+            groupBox1.Controls.Add(label4);
+            groupBox1.Controls.Add(dtpDOB);
+            groupBox1.Controls.Add(txtBuilding);
+            groupBox1.Controls.Add(label5);
+            groupBox1.Controls.Add(label6);
+            groupBox1.Controls.Add(label7);
+            groupBox1.Controls.Add(txtStreet);
+            groupBox1.Controls.Add(label8);
+            groupBox1.Controls.Add(txtPhone);
+            groupBox1.Controls.Add(txtCity);
+            groupBox1.Location = new Point(12, 12);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(514, 402);
+            groupBox1.TabIndex = 25;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Student info";
+            // 
+            // btnReturn
+            // 
+            btnReturn.Location = new Point(540, 698);
+            btnReturn.Name = "btnReturn";
+            btnReturn.Size = new Size(112, 34);
+            btnReturn.TabIndex = 26;
+            btnReturn.Text = "Return Back";
+            btnReturn.UseVisualStyleBackColor = true;
             // 
             // StudentForm
             // 
@@ -258,36 +307,24 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
             ClientSize = new Size(1178, 744);
-            Controls.Add(txtStudentID);
-            Controls.Add(label1);
+            Controls.Add(btnReturn);
+            Controls.Add(groupBox1);
+            Controls.Add(btnClear);
+            Controls.Add(dgvStudents);
+            Controls.Add(btnDelete);
+            Controls.Add(btnUpdate);
             Controls.Add(AssignedModerator);
+            Controls.Add(btnAdd);
             Controls.Add(AssignedBus);
             Controls.Add(Route);
-            Controls.Add(dgvStudents);
-            Controls.Add(button3);
-            Controls.Add(button2);
-            Controls.Add(button1);
-            Controls.Add(txtStreet);
-            Controls.Add(txtPhone);
-            Controls.Add(txtCity);
-            Controls.Add(label8);
-            Controls.Add(label7);
-            Controls.Add(label6);
-            Controls.Add(label5);
-            Controls.Add(txtBuilding);
-            Controls.Add(dtpDOB);
-            Controls.Add(label4);
-            Controls.Add(label3);
-            Controls.Add(txtLastName);
-            Controls.Add(txtFirstName);
-            Controls.Add(label2);
             Name = "StudentForm";
             RightToLeftLayout = true;
             Text = "Student Management System";
             Load += StudentForm_Load;
             ((System.ComponentModel.ISupportInitialize)dgvStudents).EndInit();
+            groupBox1.ResumeLayout(false);
+            groupBox1.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
@@ -308,13 +345,16 @@
         private TextBox txtCity;
         private TextBox txtPhone;
         private TextBox txtStreet;
-        private Button button1;
-        private Button button2;
-        private Button button3;
+        private Button btnAdd;
+        private Button btnUpdate;
+        private Button btnDelete;
         private DataGridView dgvStudents;
         private ComboBox comboBox1;
         private ComboBox AssignedBus;
         private ComboBox AssignedModerator;
         private ComboBox Route;
+        private Button btnClear;
+        private GroupBox groupBox1;
+        private Button btnReturn;
     }
 }

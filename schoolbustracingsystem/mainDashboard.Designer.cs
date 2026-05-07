@@ -28,37 +28,59 @@
         /// </summary>
         private void InitializeComponent()
         {
-            ManageStudents = new Button();
-            ManageBus = new Button();
+            btnManageStudents = new Button();
+            btnManageBus = new Button();
+            button1btnDriver = new Button();
+            btnModerator = new Button();
             SuspendLayout();
             // 
-            // ManageStudents
+            // btnManageStudents
             // 
-            ManageStudents.Location = new Point(50, 37);
-            ManageStudents.Name = "ManageStudents";
-            ManageStudents.Size = new Size(211, 83);
-            ManageStudents.TabIndex = 0;
-            ManageStudents.Text = " Manage Students";
-            ManageStudents.UseVisualStyleBackColor = true;
-            ManageStudents.Click += button1_Click;
+            btnManageStudents.Location = new Point(50, 37);
+            btnManageStudents.Name = "btnManageStudents";
+            btnManageStudents.Size = new Size(200, 100);
+            btnManageStudents.TabIndex = 0;
+            btnManageStudents.Text = " Manage Students";
+            btnManageStudents.UseVisualStyleBackColor = true;
+            btnManageStudents.Click += button1_Click;
             // 
-            // ManageBus
+            // btnManageBus
             // 
-            ManageBus.Location = new Point(50, 144);
-            ManageBus.Name = "ManageBus";
-            ManageBus.Size = new Size(211, 81);
-            ManageBus.TabIndex = 1;
-            ManageBus.Text = "Manage bus and operations";
-            ManageBus.UseVisualStyleBackColor = true;
-            ManageBus.Click += button1_Click_1;
+            btnManageBus.Location = new Point(50, 143);
+            btnManageBus.Name = "btnManageBus";
+            btnManageBus.Size = new Size(200, 100);
+            btnManageBus.TabIndex = 1;
+            btnManageBus.Text = "Manage bus and operations";
+            btnManageBus.UseVisualStyleBackColor = true;
+            btnManageBus.Click += button1_Click_1;
+            // 
+            // button1btnDriver
+            // 
+            button1btnDriver.Location = new Point(50, 249);
+            button1btnDriver.Name = "button1btnDriver";
+            button1btnDriver.Size = new Size(200, 100);
+            button1btnDriver.TabIndex = 2;
+            button1btnDriver.Text = "Manage drivers";
+            button1btnDriver.UseVisualStyleBackColor = true;
+            // 
+            // btnModerator
+            // 
+            btnModerator.Location = new Point(50, 355);
+            btnModerator.Name = "btnModerator";
+            btnModerator.Size = new Size(200, 100);
+            btnModerator.TabIndex = 3;
+            btnModerator.Text = "Manage moderators";
+            btnModerator.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1178, 744);
-            Controls.Add(ManageBus);
-            Controls.Add(ManageStudents);
+            Controls.Add(btnModerator);
+            Controls.Add(button1btnDriver);
+            Controls.Add(btnManageBus);
+            Controls.Add(btnManageStudents);
             Name = "Form1";
             Text = "School Bus tracking system";
             Load += Form1_Load;
@@ -67,7 +89,9 @@
 
         #endregion
 
-        private Button ManageStudents;
-        private Button ManageBus;
+        private Button btnManageStudents;
+        private Button btnManageBus;
+        private Button button1btnDriver;
+        private Button btnModerator;
     }
 }

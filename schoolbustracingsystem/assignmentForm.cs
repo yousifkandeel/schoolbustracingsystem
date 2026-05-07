@@ -19,5 +19,10 @@ namespace schoolbustracingsystem
         {
 
         }
+
+        private void cmbBus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
