@@ -117,4 +117,13 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="label2.Text" xml:space="preserve">
+    <value>All Updates require the id. If you don't know the id of something
+you can always look it up via search or display all.
+The fields you leave empty won't update.
+If the choices disappear from some comboboxes
+just refresh by selecting from the operations or search by
+comboboxs.
+</value>
+  </data>
 </root>

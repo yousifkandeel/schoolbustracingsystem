@@ -9,14 +9,9 @@ namespace schoolbustracingsystem
 
         private void button1_Click(object sender, EventArgs e)
         {
-            // 1. Create an instance of the Student form
+            // Manage Students
             StudentForm studentWindow = new StudentForm();
-
-            // 2. Show the new form
             studentWindow.Show();
-
-            // 3. Optional: Hide the current dashboard so it's not messy
-            // this.Hide();
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -25,6 +20,27 @@ namespace schoolbustracingsystem
         }
 
         private void button1_Click_1(object sender, EventArgs e)
+        {
+            // Manage Bus and Operations
+            BusoperationsForm busWindow = new BusoperationsForm();
+            busWindow.Show();
+        }
+
+        private void button1btnDriver_Click(object sender, EventArgs e)
+        {
+            // Manage Drivers
+            assignmentForm driverWindow = new assignmentForm();
+            driverWindow.Show();
+        }
+
+        private void btnModerator_Click(object sender, EventArgs e)
+        {
+            // Manage Moderators
+            BusmodertorForm moderatorWindow = new BusmodertorForm();
+            moderatorWindow.Show();
+        }
+
+        private void label1_Click(object sender, EventArgs e)
         {
 
         }
