@@ -225,7 +225,6 @@ namespace schoolbustracingsystem
                         }
                         reader.Close();
                         dataGridView1.DataSource = dt;
-                        ClearFields();
                         break;
                 }
             }
@@ -395,11 +394,24 @@ namespace schoolbustracingsystem
             txtModeratorPhone.Clear();
             cmpAssignedBus.Items.Clear();
             cmpAssignedBus.Text = "Assigned Bus";
+            if(operationType.SelectedItem?.ToString() == "Add") fillBusAvailable();
+            if(operationType.SelectedItem?.ToString() == "Update") fillBusAvailable();
+            if(operationType.SelectedItem?.ToString() == "Search")
+            {
+                SearchBy.SelectedIndex = -1;
+                foreach (Control ctl in groupBox1.Controls)
+                {
+                    ctl.Visible = true;
+                    ctl.Enabled = true;
+                }
+            }
         }
 
         private void btnClear_Click(object sender, EventArgs e)
         {
             ClearFields();
+            dataGridView1.DataSource = null;
+            dataGridView1.Rows.Clear();
         }
         private void fillBusAvailable()
         {

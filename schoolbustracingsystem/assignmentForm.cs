@@ -2,10 +2,11 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using System.Data.SqlClient;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 
 namespace schoolbustracingsystem
 {
@@ -189,7 +190,6 @@ namespace schoolbustracingsystem
 
                         MessageBox.Show("Driver added successfully! New ID: " + newDriverId);
                         ClearFields();
-                        fillBusAvailable();
                         break;
                     case "Update":
                         string driverId = txtID.Text.Trim();
@@ -363,8 +363,6 @@ namespace schoolbustracingsystem
                         }
                         reader.Close();
                         dataGridView1.DataSource = tb_driver;
-                        ClearFields();
-                        SearchBy.Text = "";
                         break;
                 }   
             }
@@ -477,7 +475,19 @@ namespace schoolbustracingsystem
             txtPhone.Clear();
             cmbAssignedBus.Items.Clear();
             cmbAssignedBus.Text = "Assigned Bus";
-
+            if (operationType.SelectedItem?.ToString() == "Search")
+            {
+                SearchBy.SelectedIndex = -1;
+                foreach (Control ctl in grpAssignment.Controls)
+                {
+                    ctl.Visible = false;
+                    ctl.Enabled = false;
+                }
+                searchLabel.Visible = true;
+                SearchBy.Visible = true;
+            }
+            if (operationType.SelectedItem?.ToString() == "Update") fillBusAvailable();
+            if (operationType.SelectedItem?.ToString() == "Add") fillBusAvailable();
         }
 
         private void btnclear_Click(object sender, EventArgs e)

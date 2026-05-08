@@ -41,6 +41,15 @@ namespace schoolbustracingsystem
             txtRouteID.Clear();
             txtRouteName.Clear();
             txtStartLocation.Clear();
+            if(operationType.SelectedItem?.ToString() == "Search")
+            {
+                SearchBy.SelectedIndex = -1;
+                foreach(Control ctl in groupBox1.Controls)
+                {
+                    ctl.Visible = false; 
+                    ctl.Enabled = false;
+                }
+            }
 
         }
 

@@ -150,11 +150,15 @@ namespace schoolbustracingsystem
                     label1.Enabled = false;
 
                     AssignedBus.Items.Clear();
+                    AssignedBus.Text = "Assigned Bus";
                     AssignedModerator.Items.Clear();
+                    AssignedModerator.Text = "Moderator";
                     Route.Items.Clear();
-                    fillBusAll();
-                    fillModAll();
-                    fillRouteAll();
+                    Route.Text = "Route";
+
+                    fillBusAvailable();
+                    fillModAvailable();
+                    fillRouteAvailable();
                     break;
 
                 case "Update":
@@ -167,15 +171,14 @@ namespace schoolbustracingsystem
 
                     AssignedBus.Items.Clear();
                     AssignedBus.Text = "Assigned Bus";
-                    fillBusAll();
-
                     AssignedModerator.Items.Clear();
                     AssignedModerator.Text = "Moderator";
-                    fillModAll();
-
                     Route.Items.Clear();
                     Route.Text = "Route";
-                    fillRouteAll();
+
+                    fillBusAvailable();
+                    fillModAvailable();
+                    fillRouteAvailable();
                     break;
 
                 case "Delete Student":
@@ -256,13 +259,35 @@ namespace schoolbustracingsystem
             txtCity.Clear();
             txtPhone.Clear();
             dtpDateOfBirth.Value = DateTime.Now;
-
             AssignedBus.Items.Clear();
             AssignedBus.Text = "Assigned Bus";
             AssignedModerator.Items.Clear();
             AssignedModerator.Text = "Moderator";
             Route.Items.Clear();
             Route.Text = "Route";
+            if(operationType.SelectedItem?.ToString() == "Update")
+            {
+                fillBusAvailable();
+                fillModAvailable();
+                fillRouteAvailable();
+            }
+            if (operationType.SelectedItem?.ToString() == "Add")
+            {
+                fillBusAvailable();
+                fillModAvailable();
+                fillRouteAvailable();
+            }
+            if (operationType.SelectedItem?.ToString() == "Search")
+            {
+                searchBy.SelectedIndex = -1;
+                foreach (Control ctl in groupBox1.Controls)
+                {
+                    ctl.Visible = false;
+                    ctl.Enabled = false;
+                }
+                searchLabel.Visible = true;
+                searchBy.Visible = true;
+            }
         }
 
         private void btnClear_Click(object sender, EventArgs e)
@@ -270,6 +295,34 @@ namespace schoolbustracingsystem
             ClearFields();
             dgvStudents.DataSource = null;
             dgvStudents.Rows.Clear();
+        }
+        private void fillBusAvailable() {
+            AssignedBus.Items.Clear();
+            AssignedBus.Items.Add("None");
+            AssignedBus.Items.Add("Null");
+            SqlConnection con = new SqlConnection("Data Source=.;Initial Catalog=SchoolBusTrackingSys;Integrated Security=True;");
+            try
+            {
+                con.Open();
+                SqlCommand cmd = new SqlCommand(@"SELECT b.Bus_number 
+                         FROM Bus_operations b
+                         LEFT JOIN Students s ON b.Bus_id = s.Bus_id
+                         GROUP BY b.Bus_id, b.Bus_number, b.Capcity
+                         HAVING COUNT(s.Id) < b.Capcity;", con);
+                SqlDataReader reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    AssignedBus.Items.Add(reader["Bus_number"].ToString());
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading routes: " + ex.Message);
+            }
+            finally
+            {
+                con.Close();
+            }
         }
 
         private void fillBusAll()
@@ -297,6 +350,40 @@ namespace schoolbustracingsystem
                 con.Close();
             }
         }
+        private void fillModAvailable()
+        {
+            AssignedModerator.Items.Clear();
+            AssignedModerator.Items.Add("None");
+            AssignedModerator.Items.Add("Null");
+            SqlConnection con = new SqlConnection("Data Source=.;Initial Catalog=SchoolBusTrackingSys;Integrated Security=True;");
+            try
+            {
+                con.Open();
+                SqlCommand cmd = new SqlCommand(@"SELECT DISTINCT m.Id 
+                                                    FROM Moderators m
+                                                    INNER JOIN Manage mg ON m.Id = mg.Mod_id
+                                                    INNER JOIN Bus_operations b ON mg.Bus_id = b.Bus_id
+                                                    WHERE b.Bus_id IN (
+                                                    SELECT b2.Bus_id 
+                                                    FROM Bus_operations b2
+                                                    LEFT JOIN Students s ON b2.Bus_id = s.Bus_id
+                                                    GROUP BY b2.Bus_id, b2.Capcity
+                                                    HAVING COUNT(s.Id) < b2.Capcity)", con);
+                SqlDataReader reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    AssignedModerator.Items.Add(reader["Id"].ToString());
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading routes: " + ex.Message);
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
 
         private void fillModAll()
         {
@@ -312,6 +399,39 @@ namespace schoolbustracingsystem
                 while (reader.Read())
                 {
                     AssignedModerator.Items.Add(reader["Id"].ToString());
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading routes: " + ex.Message);
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
+        private void fillRouteAvailable()
+        {
+            Route.Items.Clear();
+            Route.Items.Add("None");
+            Route.Items.Add("Null");
+            SqlConnection con = new SqlConnection("Data Source=.;Initial Catalog=SchoolBusTrackingSys;Integrated Security=True;");
+            try
+            {
+                con.Open();
+                SqlCommand cmd = new SqlCommand(@"SELECT DISTINCT r.Route_name 
+                                                    FROM Routee r
+                                                    INNER JOIN Bus_operations b ON r.Route_id = b.Route_id
+                                                    WHERE b.Bus_id IN (
+                                                    SELECT b2.Bus_id 
+                                                    FROM Bus_operations b2
+                                                    LEFT JOIN Students s ON b2.Bus_id = s.Bus_id
+                                                    GROUP BY b2.Bus_id, b2.Capcity
+                                                    HAVING COUNT(s.Id) < b2.Capcity)", con);
+                SqlDataReader reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    Route.Items.Add(reader["Route_name"].ToString());
                 }
             }
             catch (Exception ex)
