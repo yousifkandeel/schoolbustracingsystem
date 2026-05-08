@@ -70,6 +70,7 @@ namespace schoolbustracingsystem
                         break;
 
                     case "Update":
+                        bool updatedSomething = false;
                         string modId = txtModeratorID.Text.Trim();
                         if (string.IsNullOrWhiteSpace(modId))
                         {
@@ -91,6 +92,7 @@ namespace schoolbustracingsystem
                             updateFNameCmd.Parameters.Add(new SqlParameter("@Id", modId));
                             updateFNameCmd.Parameters.Add(new SqlParameter("@FName", txtFname.Text.Trim()));
                             updateFNameCmd.ExecuteNonQuery();
+                            updatedSomething= true;
                         }
                         if (!string.IsNullOrWhiteSpace(txtModeratorName.Text))
                         {
@@ -98,6 +100,7 @@ namespace schoolbustracingsystem
                             updateLNameCmd.Parameters.Add(new SqlParameter("@Id", modId));
                             updateLNameCmd.Parameters.Add(new SqlParameter("@LName", txtModeratorName.Text.Trim()));
                             updateLNameCmd.ExecuteNonQuery();
+                            updatedSomething= true;
                         }
 
                         if (!string.IsNullOrWhiteSpace(txtModeratorPhone.Text))
@@ -105,7 +108,11 @@ namespace schoolbustracingsystem
                             SqlCommand phoneCmd = new SqlCommand("INSERT INTO Moderator_phone (id, Phone) VALUES (@Id, @Phone)", con);
                             phoneCmd.Parameters.Add(new SqlParameter("@Id", modId));
                             phoneCmd.Parameters.Add(new SqlParameter("@Phone", txtModeratorPhone.Text.Trim()));
-                            try { phoneCmd.ExecuteNonQuery(); }
+                            try 
+                            { 
+                                phoneCmd.ExecuteNonQuery();
+                                updatedSomething = true;
+                            }
                             catch (SqlException ex) { if (ex.Number == 2627) MessageBox.Show("Phone number already exists for this moderator."); else throw; }
                         }
 
@@ -123,11 +130,18 @@ namespace schoolbustracingsystem
                                 addManage.Parameters.Add(new SqlParameter("@ModId", modId));
                                 addManage.Parameters.Add(new SqlParameter("@BusNum", cmpAssignedBus.SelectedItem.ToString()));
                                 addManage.ExecuteNonQuery();
+                                updatedSomething = true;
                             }
                         }
-
-                        MessageBox.Show("Update successful!");
-                        ClearFields();
+                        if (updatedSomething)
+                        {
+                            MessageBox.Show("Update successful");
+                            ClearFields();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please enter at least one field to update.");
+                        }
                         break;
 
                     case "Delete Moderator":

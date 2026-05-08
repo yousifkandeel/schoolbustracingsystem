@@ -206,6 +206,7 @@ namespace schoolbustracingsystem
                             MessageBox.Show("The ID is unavailable in the database.");
                             return;
                         }
+                        bool updatedSomething = false;
                         List<string> setClauses = new List<string>();
                         SqlCommand updateCmd = new SqlCommand();
                         updateCmd.Connection = con;
@@ -232,23 +233,21 @@ namespace schoolbustracingsystem
                             updateCmd.Parameters.Add(new SqlParameter("@Licence", txtLicence.Text.Trim()));
                         }
 
-                        if (setClauses.Count > 0)
+                        if (setClauses.Count > 0 )
                         {
                             updateCmd.CommandText = "UPDATE Driver SET " + string.Join(", ", setClauses) + " WHERE Driver_id = @Id";
                             updateCmd.ExecuteNonQuery();
+                            updatedSomething = true;
                         }
-                        else
-                        {
-                            MessageBox.Show("Please enter at least one field to update.");
-                            return;
-                        }
-
                         if (!string.IsNullOrWhiteSpace(txtPhone.Text))
                         {
                             SqlCommand phoneCmd = new SqlCommand("INSERT INTO Driver_phone (id, Phone) VALUES (@Id, @Phone)", con);
                             phoneCmd.Parameters.Add(new SqlParameter("@Id", driverId));
                             phoneCmd.Parameters.Add(new SqlParameter("@Phone", txtPhone.Text.Trim()));
-                            try { phoneCmd.ExecuteNonQuery(); }
+                            try { 
+                                phoneCmd.ExecuteNonQuery();
+                                updatedSomething = true;
+                            }
                             catch (SqlException ex) { if (ex.Number == 2627) MessageBox.Show("Phone number already exists for this driver."); else throw; }
                         }
 
@@ -258,11 +257,17 @@ namespace schoolbustracingsystem
                             cmdBus.Parameters.Add(new SqlParameter("@Id", driverId));
                             cmdBus.Parameters.Add(new SqlParameter("@BusNum", cmbAssignedBus.SelectedItem.ToString()));
                             cmdBus.ExecuteNonQuery();
+                            updatedSomething = true;
                         }
-
-                        MessageBox.Show("Update successful");
-                        ClearFields();
-                        fillBusAvailable();
+                        if (updatedSomething)
+                        {
+                            MessageBox.Show("Update successful");
+                            ClearFields();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please enter at least one field to update.");
+                        }
                         break;
                     case "Delete Driver":
                         if (string.IsNullOrWhiteSpace(txtID.Text))

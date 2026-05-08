@@ -435,7 +435,7 @@ namespace schoolbustracingsystem
                             MessageBox.Show("The ID is unavailable in the database.");
                             return;
                         }
-
+                        bool updatedSomething = false;
                         List<string> setClauses = new List<string>();
                         SqlCommand updateCmd = new SqlCommand();
                         updateCmd.Connection = con;
@@ -502,31 +502,34 @@ namespace schoolbustracingsystem
                                 updateCmd.Parameters.Add(new SqlParameter("@RName", Route.SelectedItem.ToString()));
                             }
                         }
-
                         if (setClauses.Count > 0)
                         {
                             updateCmd.CommandText = "UPDATE Students SET " + string.Join(", ", setClauses) + " WHERE Id = @Id";
                             updateCmd.ExecuteNonQuery();
+                            updatedSomething = true;
                         }
-                        else
-                        {
-                            MessageBox.Show("Please enter at least one field to update.");
-                            return;
-                        }
-
                         if (!string.IsNullOrWhiteSpace(txtPhone.Text))
                         {
                             SqlCommand phoneCmd = new SqlCommand("INSERT INTO Students_phone (S_id, Phone) VALUES (@Id, @Phone)", con);
                             phoneCmd.Parameters.Add(new SqlParameter("@Id", studentId));
                             phoneCmd.Parameters.Add(new SqlParameter("@Phone", txtPhone.Text.Trim()));
-                            try { phoneCmd.ExecuteNonQuery(); }
+                            try 
+                            {
+                                phoneCmd.ExecuteNonQuery();
+                                updatedSomething= true;
+                            }
                             catch (SqlException ex) { if (ex.Number == 2627) MessageBox.Show("Phone number already exists for this student."); else throw; }
                         }
-
-                        MessageBox.Show("Update successful");
-                        ClearFields();
+                        if (updatedSomething)
+                        {
+                            MessageBox.Show("Update successful");
+                            ClearFields();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Please enter at least one field to update.");
+                        }
                         break;
-
                     case "Delete Student":
                         if (string.IsNullOrWhiteSpace(txtStudentID.Text))
                         {
