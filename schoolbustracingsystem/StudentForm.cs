@@ -132,9 +132,6 @@ namespace schoolbustracingsystem
                 ctl.Visible = true;
                 ctl.Enabled = true;
             }
-            AssignedBus.Visible = true; AssignedBus.Enabled = true;
-            AssignedModerator.Visible = true; AssignedModerator.Enabled = true;
-            Route.Visible = true; Route.Enabled = true;
 
             searchLabel.Visible = false;
             searchBy.Visible = false;
@@ -149,16 +146,15 @@ namespace schoolbustracingsystem
                     label1.Visible = false;
                     label1.Enabled = false;
 
-                    AssignedBus.Items.Clear();
-                    AssignedBus.Text = "Assigned Bus";
-                    AssignedModerator.Items.Clear();
-                    AssignedModerator.Text = "Moderator";
-                    Route.Items.Clear();
-                    Route.Text = "Route";
+                    AssignedBus.Visible = true;
+                    AssignedBus.Enabled = true;
+                    AssignedModerator.Visible = false;
+                    AssignedModerator.Enabled = false; // Hidden
+                    Route.Visible = false;
+                    Route.Enabled = false; // Hidden
 
+                    AssignedBus.Items.Clear();
                     fillBusAvailable();
-                    fillModAvailable();
-                    fillRouteAvailable();
                     break;
 
                 case "Update":
@@ -169,16 +165,16 @@ namespace schoolbustracingsystem
                     label1.Visible = true;
                     label1.Enabled = true;
 
+                    AssignedBus.Visible = true;
+                    AssignedBus.Enabled = true;
+                    AssignedModerator.Visible = false;
+                    AssignedModerator.Enabled = false; // Hidden
+                    Route.Visible = false;
+                    Route.Enabled = false; // Hidden
+
                     AssignedBus.Items.Clear();
                     AssignedBus.Text = "Assigned Bus";
-                    AssignedModerator.Items.Clear();
-                    AssignedModerator.Text = "Moderator";
-                    Route.Items.Clear();
-                    Route.Text = "Route";
-
                     fillBusAvailable();
-                    fillModAvailable();
-                    fillRouteAvailable();
                     break;
 
                 case "Delete Student":
@@ -186,23 +182,19 @@ namespace schoolbustracingsystem
                     btnOperation.BackColor = Color.Red;
                     foreach (Control ctl in groupBox1.Controls)
                     {
-                        if (ctl == txtStudentID || ctl == label1)
-                        {
-                            ctl.Visible = true;
-                            ctl.Enabled = true;
-                        }
-                        else
-                        {
+                        if (ctl == txtStudentID || ctl == label1) { ctl.Visible = true; ctl.Enabled = true; }
+                        else 
+                        { 
                             ctl.Visible = false;
                             ctl.Enabled = false;
                         }
                     }
-                    AssignedBus.Items.Clear();
-                    AssignedBus.Text = "Assigned Bus";
-                    AssignedModerator.Items.Clear();
-                    AssignedModerator.Text = "Moderator";
-                    Route.Items.Clear();
-                    Route.Text = "Route";
+                    AssignedBus.Visible = false;
+                    AssignedBus.Enabled = false;
+                    AssignedModerator.Visible = false;
+                    AssignedModerator.Enabled = false;
+                    Route.Visible = false;
+                    Route.Enabled = false;
                     break;
 
                 case "Delete Phone":
@@ -210,23 +202,23 @@ namespace schoolbustracingsystem
                     btnOperation.BackColor = Color.Red;
                     foreach (Control ctl in groupBox1.Controls)
                     {
-                        if (ctl == txtPhone || ctl == label7 || ctl == txtStudentID || ctl == label1)
+                        if (ctl == txtPhone || ctl == label7 || ctl == txtStudentID || ctl == label1) 
                         {
                             ctl.Visible = true;
-                            ctl.Enabled = true;
+                            ctl.Enabled = true; 
                         }
-                        else
-                        {
-                            ctl.Visible = false;
-                            ctl.Enabled = false;
+                        else 
+                        { 
+                            ctl.Visible = false; 
+                            ctl.Enabled = false; 
                         }
                     }
-                    AssignedBus.Items.Clear();
-                    AssignedBus.Text = "Assigned Bus";
-                    AssignedModerator.Items.Clear();
-                    AssignedModerator.Text = "Moderator";
-                    Route.Items.Clear();
-                    Route.Text = "Route";
+                    AssignedBus.Visible = false;
+                    AssignedBus.Enabled = false;
+                    AssignedModerator.Visible = false;
+                    AssignedModerator.Enabled = false;
+                    Route.Visible = false;
+                    Route.Enabled = false;
                     break;
 
                 case "Search":
@@ -239,12 +231,12 @@ namespace schoolbustracingsystem
                         ctl.Visible = false;
                         ctl.Enabled = false;
                     }
-                    AssignedBus.Items.Clear();
-                    AssignedBus.Text = "Assigned Bus";
-                    AssignedModerator.Items.Clear();
-                    AssignedModerator.Text = "Moderator";
-                    Route.Items.Clear();
-                    Route.Text = "Route";
+                    AssignedBus.Visible = false;
+                    AssignedBus.Enabled = false;
+                    AssignedModerator.Visible = false;
+                    AssignedModerator.Enabled = false;
+                    Route.Visible = false;
+                    Route.Enabled = false;
                     break;
             }
         }
@@ -259,25 +251,26 @@ namespace schoolbustracingsystem
             txtCity.Clear();
             txtPhone.Clear();
             dtpDateOfBirth.Value = DateTime.Now;
+
             AssignedBus.Items.Clear();
             AssignedBus.Text = "Assigned Bus";
             AssignedModerator.Items.Clear();
             AssignedModerator.Text = "Moderator";
             Route.Items.Clear();
             Route.Text = "Route";
-            if(operationType.SelectedItem?.ToString() == "Update")
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            ClearFields();
+            dgvStudents.DataSource = null;
+            dgvStudents.Rows.Clear();
+
+            if (operationType.SelectedItem?.ToString() == "Update" || operationType.SelectedItem?.ToString() == "Add")
             {
                 fillBusAvailable();
-                fillModAvailable();
-                fillRouteAvailable();
             }
-            if (operationType.SelectedItem?.ToString() == "Add")
-            {
-                fillBusAvailable();
-                fillModAvailable();
-                fillRouteAvailable();
-            }
-            if (operationType.SelectedItem?.ToString() == "Search")
+            else if (operationType.SelectedItem?.ToString() == "Search")
             {
                 searchBy.SelectedIndex = -1;
                 foreach (Control ctl in groupBox1.Controls)
@@ -290,13 +283,8 @@ namespace schoolbustracingsystem
             }
         }
 
-        private void btnClear_Click(object sender, EventArgs e)
+        private void fillBusAvailable()
         {
-            ClearFields();
-            dgvStudents.DataSource = null;
-            dgvStudents.Rows.Clear();
-        }
-        private void fillBusAvailable() {
             AssignedBus.Items.Clear();
             AssignedBus.Items.Add("None");
             AssignedBus.Items.Add("Null");
@@ -317,7 +305,7 @@ namespace schoolbustracingsystem
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error loading routes: " + ex.Message);
+                MessageBox.Show("Error loading buses: " + ex.Message);
             }
             finally
             {
@@ -343,41 +331,7 @@ namespace schoolbustracingsystem
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error loading routes: " + ex.Message);
-            }
-            finally
-            {
-                con.Close();
-            }
-        }
-        private void fillModAvailable()
-        {
-            AssignedModerator.Items.Clear();
-            AssignedModerator.Items.Add("None");
-            AssignedModerator.Items.Add("Null");
-            SqlConnection con = new SqlConnection("Data Source=.;Initial Catalog=SchoolBusTrackingSys;Integrated Security=True;");
-            try
-            {
-                con.Open();
-                SqlCommand cmd = new SqlCommand(@"SELECT DISTINCT m.Id 
-                                                    FROM Moderators m
-                                                    INNER JOIN Manage mg ON m.Id = mg.Mod_id
-                                                    INNER JOIN Bus_operations b ON mg.Bus_id = b.Bus_id
-                                                    WHERE b.Bus_id IN (
-                                                    SELECT b2.Bus_id 
-                                                    FROM Bus_operations b2
-                                                    LEFT JOIN Students s ON b2.Bus_id = s.Bus_id
-                                                    GROUP BY b2.Bus_id, b2.Capcity
-                                                    HAVING COUNT(s.Id) < b2.Capcity)", con);
-                SqlDataReader reader = cmd.ExecuteReader();
-                while (reader.Read())
-                {
-                    AssignedModerator.Items.Add(reader["Id"].ToString());
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error loading routes: " + ex.Message);
+                MessageBox.Show("Error loading buses: " + ex.Message);
             }
             finally
             {
@@ -403,40 +357,7 @@ namespace schoolbustracingsystem
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error loading routes: " + ex.Message);
-            }
-            finally
-            {
-                con.Close();
-            }
-        }
-        private void fillRouteAvailable()
-        {
-            Route.Items.Clear();
-            Route.Items.Add("None");
-            Route.Items.Add("Null");
-            SqlConnection con = new SqlConnection("Data Source=.;Initial Catalog=SchoolBusTrackingSys;Integrated Security=True;");
-            try
-            {
-                con.Open();
-                SqlCommand cmd = new SqlCommand(@"SELECT DISTINCT r.Route_name 
-                                                    FROM Routee r
-                                                    INNER JOIN Bus_operations b ON r.Route_id = b.Route_id
-                                                    WHERE b.Bus_id IN (
-                                                    SELECT b2.Bus_id 
-                                                    FROM Bus_operations b2
-                                                    LEFT JOIN Students s ON b2.Bus_id = s.Bus_id
-                                                    GROUP BY b2.Bus_id, b2.Capcity
-                                                    HAVING COUNT(s.Id) < b2.Capcity)", con);
-                SqlDataReader reader = cmd.ExecuteReader();
-                while (reader.Read())
-                {
-                    Route.Items.Add(reader["Route_name"].ToString());
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error loading routes: " + ex.Message);
+                MessageBox.Show("Error loading moderators: " + ex.Message);
             }
             finally
             {
@@ -516,17 +437,10 @@ namespace schoolbustracingsystem
                         if (AssignedBus.SelectedIndex > -1 && AssignedBus.Text != "Assigned Bus" && AssignedBus.Text != "None" && AssignedBus.Text != "Null")
                         {
                             fkClauses.Add("Bus_id = (SELECT Bus_id FROM Bus_operations WHERE Bus_number = @BusNum)");
+                            fkClauses.Add("Route_id = (SELECT Route_id FROM Bus_operations WHERE Bus_number = @BusNum)");
+                            fkClauses.Add("Mod_id = (SELECT TOP 1 Mod_id FROM Manage WHERE Bus_id = (SELECT Bus_id FROM Bus_operations WHERE Bus_number = @BusNum))");
+
                             fkCmd.Parameters.Add(new SqlParameter("@BusNum", AssignedBus.SelectedItem.ToString()));
-                        }
-                        if (AssignedModerator.SelectedIndex > -1 && AssignedModerator.Text != "Moderator" && AssignedModerator.Text != "None" && AssignedModerator.Text != "Null")
-                        {
-                            fkClauses.Add("Mod_id = @ModId");
-                            fkCmd.Parameters.Add(new SqlParameter("@ModId", AssignedModerator.SelectedItem.ToString()));
-                        }
-                        if (Route.SelectedIndex > -1 && Route.Text != "Route" && Route.Text != "None" && Route.Text != "Null")
-                        {
-                            fkClauses.Add("Route_id = (SELECT Route_id FROM Routee WHERE Route_name = @RName)");
-                            fkCmd.Parameters.Add(new SqlParameter("@RName", Route.SelectedItem.ToString()));
                         }
 
                         if (fkClauses.Count > 0)
@@ -537,6 +451,8 @@ namespace schoolbustracingsystem
 
                         MessageBox.Show("Student added successfully! New ID: " + newStudentId);
                         ClearFields();
+
+                        if (operationType.SelectedItem?.ToString() == "Add") fillBusAvailable();
                         break;
 
                     case "Update":
@@ -555,6 +471,7 @@ namespace schoolbustracingsystem
                             MessageBox.Show("The ID is unavailable in the database.");
                             return;
                         }
+
                         bool updatedSomething = false;
                         List<string> setClauses = new List<string>();
                         SqlCommand updateCmd = new SqlCommand();
@@ -592,64 +509,55 @@ namespace schoolbustracingsystem
                             updateCmd.Parameters.Add(new SqlParameter("@City", txtCity.Text.Trim()));
                         }
 
-                        // Foreign Key Updates - "None" is ignored, "Null" sets to NULL in DB
                         if (AssignedBus.SelectedIndex > -1 && AssignedBus.Text != "Assigned Bus" && AssignedBus.Text != "None")
                         {
-                            if (AssignedBus.Text == "Null") setClauses.Add("Bus_id = NULL");
+                            if (AssignedBus.Text == "Null")
+                            {
+                                setClauses.Add("Bus_id = NULL");
+                                setClauses.Add("Route_id = NULL");
+                                setClauses.Add("Mod_id = NULL");
+                            }
                             else
                             {
                                 setClauses.Add("Bus_id = (SELECT Bus_id FROM Bus_operations WHERE Bus_number = @BusNum)");
+                                setClauses.Add("Route_id = (SELECT Route_id FROM Bus_operations WHERE Bus_number = @BusNum)");
+                                setClauses.Add("Mod_id = (SELECT TOP 1 Mod_id FROM Manage WHERE Bus_id = (SELECT Bus_id FROM Bus_operations WHERE Bus_number = @BusNum))");
                                 updateCmd.Parameters.Add(new SqlParameter("@BusNum", AssignedBus.SelectedItem.ToString()));
                             }
                         }
 
-                        if (AssignedModerator.SelectedIndex > -1 && AssignedModerator.Text != "Moderator" && AssignedModerator.Text != "None")
-                        {
-                            if (AssignedModerator.Text == "Null") setClauses.Add("Mod_id = NULL");
-                            else
-                            {
-                                setClauses.Add("Mod_id = @ModId");
-                                updateCmd.Parameters.Add(new SqlParameter("@ModId", AssignedModerator.SelectedItem.ToString()));
-                            }
-                        }
-
-                        if (Route.SelectedIndex > -1 && Route.Text != "Route" && Route.Text != "None")
-                        {
-                            if (Route.Text == "Null") setClauses.Add("Route_id = NULL");
-                            else
-                            {
-                                setClauses.Add("Route_id = (SELECT Route_id FROM Routee WHERE Route_name = @RName)");
-                                updateCmd.Parameters.Add(new SqlParameter("@RName", Route.SelectedItem.ToString()));
-                            }
-                        }
                         if (setClauses.Count > 0)
                         {
                             updateCmd.CommandText = "UPDATE Students SET " + string.Join(", ", setClauses) + " WHERE Id = @Id";
                             updateCmd.ExecuteNonQuery();
                             updatedSomething = true;
                         }
+
                         if (!string.IsNullOrWhiteSpace(txtPhone.Text))
                         {
                             SqlCommand phoneCmd = new SqlCommand("INSERT INTO Students_phone (S_id, Phone) VALUES (@Id, @Phone)", con);
                             phoneCmd.Parameters.Add(new SqlParameter("@Id", studentId));
                             phoneCmd.Parameters.Add(new SqlParameter("@Phone", txtPhone.Text.Trim()));
-                            try 
+                            try
                             {
                                 phoneCmd.ExecuteNonQuery();
-                                updatedSomething= true;
+                                updatedSomething = true;
                             }
                             catch (SqlException ex) { if (ex.Number == 2627) MessageBox.Show("Phone number already exists for this student."); else throw; }
                         }
+
                         if (updatedSomething)
                         {
                             MessageBox.Show("Update successful");
                             ClearFields();
+                            if (operationType.SelectedItem?.ToString() == "Update") fillBusAvailable();
                         }
                         else
                         {
                             MessageBox.Show("Please enter at least one field to update.");
                         }
                         break;
+
                     case "Delete Student":
                         if (string.IsNullOrWhiteSpace(txtStudentID.Text))
                         {
